@@ -162,7 +162,7 @@ public class ChannelStateTests {
 
     @Test
     public void publishStopSeparateTopicTest() throws Exception {
-        ChannelConfig config = ChannelConfigBuilder.create("state", "command").withStopCommandTopic("stopCommand")
+        ChannelConfig config = ChannelConfigBuilder.create("state", "command").withStateCommandTopic("stopCommand")
                 .build();
         config.stop = "STOP";
         ChannelState c = spy(new ChannelState(config, channelUIDMock, textValue, channelStateUpdateListenerMock));

@@ -40,12 +40,12 @@ import org.openhab.core.types.UnDefType;
 @NonNullByDefault
 public class RollershutterValue extends Value {
     // openHAB interprets open rollershutters as 0, and closed as 100
-    private static final String UP_VALUE = "0";
-    private static final String DOWN_VALUE = "100";
+    private static final String NUMERIC_UP_VALUE = "0";
+    private static final String NUMERIC_DOWN_VALUE = "100";
     // other devices may interpret it the opposite, so we need to be able
     // to invert it
-    private static final String INVERTED_UP_VALUE = DOWN_VALUE;
-    private static final String INVERTED_DOWN_VALUE = UP_VALUE;
+    private static final String INVERTED_NUMERIC_UP_VALUE = NUMERIC_DOWN_VALUE;
+    private static final String INVERTED_NUMERIC_DOWN_VALUE = NUMERIC_UP_VALUE;
 
     private final @Nullable String upCommandString;
     private final @Nullable String downCommandString;
@@ -177,13 +177,13 @@ public class RollershutterValue extends Value {
             if (upCommandString != null) {
                 return upCommandString;
             } else {
-                return (inverted ? INVERTED_UP_VALUE : UP_VALUE);
+                return (inverted ? INVERTED_NUMERIC_UP_VALUE : NUMERIC_UP_VALUE);
             }
         } else if (command == UpDownType.DOWN) {
             if (downCommandString != null) {
                 return downCommandString;
             } else {
-                return (inverted ? INVERTED_DOWN_VALUE : DOWN_VALUE);
+                return (inverted ? INVERTED_NUMERIC_DOWN_VALUE : NUMERIC_DOWN_VALUE);
             }
         } else if (command == StopMoveType.STOP) {
             if (stopCommandString != null) {

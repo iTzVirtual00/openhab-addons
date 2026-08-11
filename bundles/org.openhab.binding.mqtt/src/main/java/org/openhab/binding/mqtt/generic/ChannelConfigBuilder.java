@@ -61,9 +61,9 @@ public class ChannelConfigBuilder {
         return this;
     }
 
-    public ChannelConfigBuilder withStopCommandTopic(@Nullable String topic) {
+    public ChannelConfigBuilder withStateCommandTopic(@Nullable String topic) {
         if (topic != null) {
-            config.stopCommandTopic = topic;
+            config.stateCommandTopic = topic;
         }
         return this;
     }

@@ -26,10 +26,7 @@ import org.openhab.binding.mqtt.generic.values.TextValue;
 import org.openhab.binding.mqtt.generic.values.Value;
 import org.openhab.core.io.transport.mqtt.MqttBrokerConnection;
 import org.openhab.core.io.transport.mqtt.MqttMessageSubscriber;
-import org.openhab.core.library.types.DecimalType;
-import org.openhab.core.library.types.QuantityType;
-import org.openhab.core.library.types.StopMoveType;
-import org.openhab.core.library.types.StringType;
+import org.openhab.core.library.types.*;
 import org.openhab.core.thing.ChannelUID;
 import org.openhab.core.thing.binding.generic.ChannelTransformation;
 import org.openhab.core.types.Command;
@@ -416,8 +413,9 @@ public class ChannelState implements MqttMessageSubscriber {
         int qos = (config.qos != null) ? config.qos : connection.getQos();
 
         String commandTopic;
-        if (command.equals(StopMoveType.STOP) && !config.stopCommandTopic.isEmpty()) {
-            commandTopic = config.stopCommandTopic;
+        if ((command.equals(UpDownType.UP) || command.equals(UpDownType.DOWN) || command.equals(StopMoveType.STOP))
+                && !config.stateCommandTopic.isEmpty()) {
+            commandTopic = config.stateCommandTopic;
         } else {
             commandTopic = config.commandTopic;
         }
